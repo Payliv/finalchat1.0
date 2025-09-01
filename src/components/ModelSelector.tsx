@@ -1,6 +1,6 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Cpu, Sparkles, Zap, Search, ShieldCheck, Settings2, Code2, Globe, Wrench } from "lucide-react";
+import { Cpu, Sparkles, Zap, Search, ShieldCheck, Settings2, Code2, Globe, Wrench, Brain } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -146,22 +146,47 @@ const models = [
     description: "Grok avec capacités vision avancées"
   },
 
-  // === 🧠 DEEPSEEK V3 & R1 ===
+  // === 🧠 DEEPSEEK MODELS (CLÉS API DIRECTES) ===
   {
-    id: "deepseek/deepseek-v3",
-    name: "🚀 DeepSeek V3",
+    id: "deepseek-chat",
+    name: "🧠 DeepSeek Chat",
+    provider: "DeepSeek Direct",
+    icon: Sparkles,
+    color: "deepseek",
+    description: "Modèle de chat V3.1 - Clé API directe"
+  },
+  {
+    id: "deepseek-reasoner",
+    name: "🤔 DeepSeek Reasoner",
+    provider: "DeepSeek Direct",
+    icon: Cpu,
+    color: "deepseek",
+    description: "Mode 'Thinking' pour raisonnement complexe"
+  },
+  {
+    id: "deepseek-coder",
+    name: "💻 DeepSeek Coder",
+    provider: "DeepSeek Direct",
+    icon: Code2,
+    color: "deepseek",
+    description: "Spécialisé code - Clé API directe"
+  },
+  // === DEEPSEEK (VIA OPENROUTER) ===
+  {
+    id: "deepseek/deepseek-v2-chat",
+    name: "🚀 DeepSeek V2 (OpenRouter)",
     provider: "DeepSeek",
     icon: Sparkles,
     color: "deepseek",
-    description: "Dernière génération - Performances accrues"
+    description: "Modèle de chat puissant via OpenRouter"
   },
   {
-    id: "deepseek/deepseek-r1-lite-preview",
-    name: "🧠 DeepSeek R1 Lite",
+    id: "deepseek/deepseek-coder-v2",
+    name: "💻 DeepSeek Coder V2 (OpenRouter)",
     provider: "DeepSeek",
-    icon: Cpu,
+    icon: Code2,
     color: "deepseek",
-    description: "Raisonnement optimisé preview"
+    description: "Dernière génération pour le code via OpenRouter"
   },
 
   // === 🚀 GOOGLE GEMINI (CLÉS API DIRECTES) ===
@@ -180,24 +205,6 @@ const models = [
     icon: Zap,
     color: "gemini",
     description: "Version rapide - Clé API directe"
-  },
-
-  // === 🧠 DEEPSEEK MODELS (CLÉS API DIRECTES) ===
-  {
-    id: "deepseek-chat",
-    name: "🧠 DeepSeek Chat",
-    provider: "DeepSeek Direct",
-    icon: Sparkles,
-    color: "deepseek",
-    description: "DeepSeek Chat - Avec ta clé API"
-  },
-  {
-    id: "deepseek-coder",
-    name: "💻 DeepSeek Coder",
-    provider: "DeepSeek Direct",
-    icon: Code2,
-    color: "deepseek",
-    description: "Spécialisé code - Clé API directe"
   },
 ];
 interface ModelSelectorProps {

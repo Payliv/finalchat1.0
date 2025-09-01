@@ -21,14 +21,14 @@ serve(async (req) => {
       });
     }
 
-    const { messages, model = 'deepseek-v3', temperature = 0.7, max_tokens = 2000, stream = true } = await req.json();
+    const { messages, model = 'deepseek-chat', temperature = 0.7, max_tokens = 2000, stream = true } = await req.json();
 
     // Validate and fix model name
-    const validModels = ['deepseek-v3', 'deepseek-chat', 'deepseek-coder', 'deepseek-reasoner'];
-    const finalModel = model === 'deepseek-chat' ? 'deepseek-v3' : (validModels.includes(model) ? model : 'deepseek-v3');
+    const validModels = ['deepseek-chat', 'deepseek-coder', 'deepseek-reasoner'];
+    const finalModel = validModels.includes(model) ? model : 'deepseek-chat';
     
     if (finalModel !== model) {
-      console.warn(`⚠️ Model "${model}" corrected to "${finalModel}"`);
+      console.warn(`⚠️ Model "${model}" is not officially supported via this endpoint, falling back to "${finalModel}"`);
     }
 
     console.log('🚀 DeepSeek streaming with model:', finalModel, 'stream:', stream);

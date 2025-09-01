@@ -142,7 +142,7 @@ export class StreamingService {
     }
     
     // PRIORITÉ 3: Modèles DeepSeek - utiliser clé API directe
-    if (model.startsWith('deepseek/') || model.includes('deepseek')) {
+    if (model === 'deepseek-chat' || model === 'deepseek-coder' || model === 'deepseek-reasoner') {
       console.log(`🚀 DeepSeek model detected, using direct API key`);
       return 'deepseek';
     }
@@ -153,8 +153,8 @@ export class StreamingService {
       return 'claude';
     }
     
-    // FALLBACK: Autres modèles via OpenRouter (Meta, Mistral, Cohere, etc.)
-    if (model.startsWith('meta/') || model.startsWith('mistralai/') || model.startsWith('cohere/') ||
+    // FALLBACK: Autres modèles via OpenRouter (Meta, Mistral, etc.)
+    if (model.includes('/') || model.startsWith('meta/') || model.startsWith('mistralai/') || model.startsWith('cohere/') ||
         model.startsWith('perplexity/') || model.startsWith('nvidia/') || model.startsWith('x-ai/')) {
       console.log(`📦 Third-party model, routing to OpenRouter`);
       return 'openrouter';
