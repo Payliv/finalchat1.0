@@ -2,14 +2,21 @@
   "compilerOptions": {
     "composite": true,
     "noEmit": true,
-    "lib": ["deno.ns", "esnext"],
-    "strict": true,
+    "allowJs": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "isolatedModules": true,
     "jsx": "react-jsx",
     "jsxImportSource": "https://esm.sh/react@18.2.0",
-    "paths": {
-      "https://deno.land/std@*": ["https://deno.land/std@*"],
-      "https://esm.sh/*": ["https://esm.sh/*"]
-    }
+    "lib": [
+      "deno.ns",
+      "esnext"
+    ],
+    "module": "esnext",
+    "moduleDetection": "force",
+    "strict": true,
+    "target": "esnext",
+    "useDefineForClassFields": true
   },
   "include": ["./**/*.ts"]
 }
