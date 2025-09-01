@@ -171,23 +171,6 @@ const models = [
     color: "deepseek",
     description: "Spécialisé code - Clé API directe"
   },
-  // === DEEPSEEK (VIA OPENROUTER) ===
-  {
-    id: "deepseek/deepseek-v2-chat",
-    name: "🚀 DeepSeek V2 (OpenRouter)",
-    provider: "DeepSeek",
-    icon: Sparkles,
-    color: "deepseek",
-    description: "Modèle de chat puissant via OpenRouter"
-  },
-  {
-    id: "deepseek/deepseek-coder-v2",
-    name: "💻 DeepSeek Coder V2 (OpenRouter)",
-    provider: "DeepSeek",
-    icon: Code2,
-    color: "deepseek",
-    description: "Dernière génération pour le code via OpenRouter"
-  },
 
   // === 🚀 GOOGLE GEMINI (CLÉS API DIRECTES) ===
   {
